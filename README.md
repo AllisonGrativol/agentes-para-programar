@@ -1,5 +1,7 @@
 # Agentes para Programar
 
+![Agentes para Programar](assets/banner.svg)
+
 Framework de fluxo estruturado para agentes de desenvolvimento: planejar, executar, testar e revisar.
 
 > **Status:** estrutura inicial e desenho do projeto em desenvolvimento. Este repositório ainda não deve ser tratado como ferramenta pronta para produção.
