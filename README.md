@@ -2,6 +2,8 @@
 
 ![Agentes para Programar](assets/banner.svg)
 
+<p align="center"><img src="assets/logo.svg" alt="Logotipo Agentes para Programar" width="120"></p>
+
 Orquestrador local de agentes de programação **por regras**: você descreve a
 tarefa e ele quebra em um plano com agentes nomeados por papel — Analista,
 Implementador, Testador e Revisor —, gera o scaffold inicial do projeto e um
