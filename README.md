@@ -2,55 +2,103 @@
 
 ![Agentes para Programar](assets/banner.svg)
 
-Framework de fluxo estruturado para agentes de desenvolvimento: planejar, executar, testar e revisar.
+Orquestrador local de agentes de programação **por regras**: você descreve a
+tarefa e ele quebra em um plano com agentes nomeados por papel — Analista,
+Implementador, Testador e Revisor —, gera o scaffold inicial do projeto e um
+relatório Markdown com checklist.
 
-> **Status:** estrutura inicial e desenho do projeto em desenvolvimento. Este repositório ainda não deve ser tratado como ferramenta pronta para produção.
+> **Status:** MVP funcional testado em 2026-12-17 (10 testes automatizados passando).
 
-## Objetivo
+## O que ele faz (e o que não faz)
 
-Construir uma solução pequena, testável e documentada, evoluindo por entregas verificáveis em vez de promessas genéricas.
+- Plano em 4 fases (análise, implementação, testes, revisão), cada uma com
+  agente responsável, objetivo e checklist marcável.
+- Scaffold a partir de templates embutidos: `python`, `cli` ou `web`
+  (detectado pela descrição ou forçado com `--tipo`).
+- Relatório Markdown do plano, na tela ou salvo com `--relatorio`.
+- Opcional: `--url-ia` pede um comentário a um servidor local de modelos
+  compatível com API de chat estilo OpenAI. Se ele não responder, o relatório
+  avisa e o plano por regras continua valendo.
+- **Os agentes são papéis de um plano por regras, não modelos autônomos.**
+  Sem `--url-ia`, funciona 100% por regras locais e diz isso na saída.
+- **Nunca executa o código gerado** e não sobrescreve pasta existente sem
+  `--sobrescrever` explícito.
 
-## Escopo planejado
+## Instalação
 
-- Planejamento, execução supervisionada, testes, revisão e registro de decisões.
-- Interface simples, mensagens de erro claras e configuração por arquivo de exemplo.
-- Testes automatizados para o comportamento principal.
-- Documentação de instalação, uso, limites e decisões técnicas.
+Só precisa de Python 3.11+ (biblioteca padrão, sem dependências):
 
-## Stack planejada
+```bash
+git clone https://github.com/AllisonGrativol/agentes-para-programar.git
+cd agentes-para-programar
+python3 src/main.py --help
+```
 
-- Python 3.11+
-- Git e GitHub para versionamento e revisão
+## Uso
+
+```bash
+python3 src/main.py "criar uma CLI que soma números" --scaffold ./projetos --relatorio plano.md
+```
+
+Saída real:
+
+```text
+Relatório salvo em plano.md (100% por regras locais, sem modelo de IA).
+Scaffold com 5 arquivos gerado (não executado).
+```
+
+Isso cria `projetos/criar-uma-cli-que-soma-numeros/` com `README.md`,
+`.gitignore`, `src/main.py`, `src/__init__.py` e `tests/test_main.py`, e um
+`plano.md` começando assim:
+
+```markdown
+# Plano: criar uma CLI que soma números
+
+- Projeto sugerido: `criar-uma-cli-que-soma-numeros` (template cli)
+- Origem do plano: regras locais (sem modelo de IA)
+
+## 1. Análise — agente Analista
+...
+- [ ] Reescrever o objetivo com suas palavras: criar uma CLI que soma números
+```
+
+Outros exemplos:
+
+```bash
+python3 src/main.py "fazer um site pessoal"            # plano na tela, template web detectado
+python3 src/main.py "biblioteca de datas" --tipo python --scaffold ./projetos
+python3 src/main.py "criar uma CLI" --url-ia http://127.0.0.1:8080 --modelo meu-modelo
+```
+
+## Testes
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+10 testes, sem rede externa: plano e agentes, detecção de tipo, scaffold em
+pasta temporária, proteção contra sobrescrever, relatório Markdown e o
+comentário opcional de IA contra um servidor falso local.
+
+## Limites honestos
+
+- O plano é um roteiro por regras: ele organiza o trabalho, não programa por você.
+- Os templates são pontos de partida simples, com `TODO` onde a lógica real entra.
+- O comentário de IA é opcional e depende do seu servidor local; sem ele, nada quebra.
 
 ## Estrutura
 
 ```text
 .
-├── docs/
-│   └── architecture.md
-├── src/
-├── tests/
+├── assets/banner.svg
+├── docs/architecture.md
+├── src/main.py
+├── tests/test_main.py
 ├── .gitignore
 ├── LICENSE
+├── PROMPT-MUSE.md
 └── README.md
 ```
-
-## Instalação e uso
-
-A instalação executável será publicada junto do primeiro MVP. Até lá, use `docs/architecture.md` como referência do desenho e acompanhe o roadmap abaixo.
-
-```bash
-git clone https://github.com/AllisonGrativol/agentes-para-programar.git
-cd agentes-para-programar
-```
-
-## Roadmap
-
-- [ ] Definir o menor caso de uso funcional
-- [ ] Implementar o núcleo com testes
-- [ ] Adicionar exemplo reproduzível de uso
-- [ ] Revisar segurança, privacidade e limites
-- [ ] Publicar a primeira versão utilizável
 
 ## PROMPT PARA COLOCAR NO MUSE
 
